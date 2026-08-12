@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Calendar of Events &middot; Youngstown Cursillo</title>
+<meta name="description" content="Upcoming Cursillo weekends, the annual diocesan picnic, Ultreya, and School of Leaders dates for the Diocese of Youngstown.">
+<meta property="og:title" content="Calendar of Events &middot; Youngstown Cursillo">
+<meta property="og:description" content="Upcoming Cursillo weekends, the annual diocesan picnic, Ultreya, and School of Leaders dates for the Diocese of Youngstown.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Youngstown Cursillo">
+<meta name="theme-color" content="#1B3A6B">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vollkorn:ital,wght@0,400..800;1,400..700&family=Alegreya+Sans:ital,wght@0,400;0,500;0,700;1,400&family=Alegreya+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ============================================================
+   Youngstown Cursillo — site styles
+   Palette drawn from Mallorcan azulejo tile (the movement began
+   on Mallorca in 1949) and from the limewashed plaster and glazed
+   blue of Our Lady of Mount Carmel.
+   ------------------------------------------------------------
+   To restyle the whole site, change the values below and rebuild.
+   ============================================================ */
+
+:root{
+  --cobalt:       #1B3A6B;   /* glazed tile blue — the structural color */
+  --cobalt-deep:  #0F2244;   /* footer / deep ground */
+  --cobalt-lift:  #315C97;   /* hover + hairlines on dark */
+  --saffron:      #E3A428;   /* ochre glaze — the one bright accent */
+  --saffron-soft: #F4DBA4;
+  --oxide:        #9E3B2A;   /* Spanish iron-oxide red — used sparingly */
+  --limewash:     #F5F2EA;   /* plaster wall — page ground */
+  --paper:        #FFFDF8;   /* cards */
+  --ink:          #221E1A;
+  --stone:        #67615A;
+  --rule:         #DED7C7;
+
+  --display: "Vollkorn", Georgia, "Times New Roman", serif;
+  --body:    "Alegreya Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --caps:    "Alegreya Sans SC", "Alegreya Sans", system-ui, sans-serif;
+
+  --measure: 34rem;      /* comfortable reading width */
+  --wide:    72rem;      /* page container */
+  --pad:     clamp(1.15rem, 4vw, 2.5rem);
+}
+
+*,*::before,*::after{ box-sizing:border-box; }
+
+html{ -webkit-text-size-adjust:100%; scroll-behavior:smooth; }
+@media (prefers-reduced-motion: reduce){
+  html{ scroll-behavior:auto; }
+  *,*::before,*::after{ animation-duration:.001ms !important; animation-iteration-count:1 !important; transition-duration:.001ms !important; }
+}
+
+body{
+  margin:0;
+  background:var(--limewash);
+  color:var(--ink);
+  font-family:var(--body);
+  /* Generous base size: much of this community is reading on a phone
+     at arm's length or on a laptop with the brightness turned up. */
+  font-size:1.125rem;
+  line-height:1.65;
+  font-synthesis-weight:none;
+}
+
+h1,h2,h3,h4{ font-family:var(--display); font-weight:600; line-height:1.15; margin:0 0 .5em; letter-spacing:-.005em; }
+h1{ font-size:clamp(2.1rem, 5.2vw, 3.3rem); }
+h2{ font-size:clamp(1.6rem, 3.4vw, 2.15rem); margin-top:0; }
+h3{ font-size:1.28rem; }
+h4{ font-size:1.08rem; }
+p{ margin:0 0 1.1em; }
+p:last-child{ margin-bottom:0; }
+
+a{ color:var(--cobalt); text-underline-offset:.18em; text-decoration-thickness:.06em; }
+a:hover{ color:var(--oxide); }
+:focus-visible{ outline:3px solid var(--saffron); outline-offset:3px; border-radius:2px; }
+
+strong{ font-weight:700; }
+hr{ border:0; border-top:1px solid var(--rule); margin:2.5rem 0; }
+
+.skip{
+  position:absolute; left:-9999px; top:0; z-index:100;
+  background:var(--saffron); color:var(--ink);
+  padding:.7rem 1.1rem; font-family:var(--caps); letter-spacing:.06em;
+}
+.skip:focus{ left:.5rem; top:.5rem; }
+
+.wrap{ width:100%; max-width:var(--wide); margin-inline:auto; padding-inline:var(--pad); }
+.measure{ max-width:var(--measure); }
+/* When .measure sits on the container itself, keep the container full width and
+   constrain its children instead, so running text starts on the same left edge
+   as every heading on the page. */
+.wrap.measure{ max-width:var(--wide); }
+.wrap.measure > *{ max-width:var(--measure); }
+
+/* ---------- eyebrow / small-caps utility label ---------- */
+.eyebrow{
+  font-family:var(--caps); font-weight:500;
+  letter-spacing:.13em; text-transform:lowercase;
+  font-size:.82rem; color:var(--stone);
+  margin:0 0 .65rem;
+}
+.eyebrow-light{ color:var(--saffron-soft); }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.masthead{ background:var(--cobalt); color:#fff; position:relative; z-index:20; }
+.masthead a{ color:#fff; }
+.masthead-inner{
+  display:flex; align-items:center; gap:1rem;
+  min-height:5rem; padding-block:.85rem;
+}
+
+.brand{ display:flex; align-items:center; gap:.85rem; text-decoration:none; margin-right:auto; }
+.brand:hover{ color:#fff; }
+.brand-mark{ flex:none; display:block; }
+.brand-text{ display:flex; flex-direction:column; line-height:1.05; }
+.brand-name{ font-family:var(--display); font-weight:600; font-size:1.32rem; letter-spacing:-.01em; }
+.brand-sub{ font-family:var(--caps); font-size:.74rem; letter-spacing:.12em; color:var(--saffron-soft); margin-top:.18rem; }
+
+.nav-toggle{
+  display:none; flex:none; align-items:center; gap:.5rem;
+  background:transparent; border:1px solid var(--cobalt-lift); color:#fff;
+  font-family:var(--caps); letter-spacing:.1em; font-size:.86rem;
+  padding:.55rem .8rem; border-radius:3px; cursor:pointer;
+}
+.nav-toggle:hover{ background:var(--cobalt-lift); }
+
+.nav{ display:flex; align-items:center; gap:.15rem; flex-wrap:nowrap; }
+.nav a{
+  text-decoration:none; padding:.5rem .6rem; border-radius:3px;
+  font-size:.97rem; white-space:nowrap;
+  border-bottom:2px solid transparent;
+}
+.nav a:hover{ background:var(--cobalt-lift); }
+.nav a[aria-current="page"]{ border-bottom-color:var(--saffron); }
+.nav .nav-cta{
+  background:var(--saffron); color:var(--ink); font-weight:600;
+  padding:.55rem .95rem; margin-left:.55rem; border-bottom:none;
+}
+.nav .nav-cta:hover{ background:#F0B846; color:var(--ink); }
+
+@media (max-width: 60rem){
+  .nav-toggle{ display:flex; }
+  .nav{
+    display:none; position:absolute; left:0; right:0; top:100%;
+    flex-direction:column; align-items:stretch; gap:0;
+    background:var(--cobalt-deep); padding:.6rem var(--pad) 1.2rem;
+    border-top:1px solid var(--cobalt-lift);
+    box-shadow:0 16px 30px rgba(15,34,68,.28);
+  }
+  .nav.is-open{ display:flex; }
+  .nav a{ padding:.85rem .2rem; border-bottom:1px solid rgba(255,255,255,.1); border-radius:0; }
+  .nav a[aria-current="page"]{ border-bottom-color:var(--saffron); }
+  .nav .nav-cta{ margin:.9rem 0 0; text-align:center; border-radius:3px; }
+}
+
+/* ============================================================
+   THE FOURTH DAY RULE — the site's signature mark
+   Three bounded days, then a line that runs off the edge.
+   ============================================================ */
+.fourthday{ margin:0; }
+.fd-track{ display:flex; align-items:flex-end; gap:0; }
+.fd-day{ flex:1 1 0; min-width:0; }
+.fd-day--open{ flex:1.9 1 0; }
+.fd-label{
+  font-family:var(--caps); font-size:.88rem; letter-spacing:.16em;
+  color:var(--saffron-soft); display:block; margin-bottom:.6rem;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.fd-day--open .fd-label{ color:var(--saffron); font-weight:700; }
+.fd-bar{ position:relative; height:4px; background:rgba(244,219,164,.5); }
+.fd-bar::before{
+  content:""; position:absolute; left:0; top:50%;
+  width:11px; height:11px; margin-top:-5.5px; border-radius:50%;
+  background:var(--saffron-soft);
+}
+.fd-day--open .fd-bar{ height:7px; background:var(--saffron); }
+.fd-day--open .fd-bar::before{ background:var(--saffron); width:14px; height:14px; margin-top:-7px; }
+.fd-bar::after{ content:""; }
+.fd-day--open .fd-bar::after{
+  position:absolute; right:-1px; top:50%; margin-top:-10px;
+  width:0; height:0;
+  border-top:10px solid transparent; border-bottom:10px solid transparent;
+  border-left:16px solid var(--saffron);
+}
+.fd-caption{
+  font-family:var(--caps); letter-spacing:.1em; font-size:1.02rem;
+  color:var(--saffron-soft); margin:1.15rem 0 0;
+}
+.fd-caption em{ font-style:normal; color:var(--saffron); }
+
+/* one orchestrated page-load moment: the fourth day draws outward */
+@media (prefers-reduced-motion: no-preference){
+  .fd-day--open{ transform-origin:left center; animation:fd-open .9s .35s cubic-bezier(.22,.75,.3,1) both; }
+  @keyframes fd-open{ from{ transform:scaleX(.06); opacity:0; } to{ transform:scaleX(1); opacity:1; } }
+  .fd-caption{ animation:fade-up .7s .95s ease both; }
+  @keyframes fade-up{ from{ opacity:0; transform:translateY(6px);} to{ opacity:1; transform:none; } }
+}
+
+/* On a narrow screen the mark still reads, just tighter. */
+.fd-short{ display:none; }
+@media (max-width: 34rem){
+  .fd-long{ display:none; }
+  .fd-short{ display:inline; }
+  .fd-label{ font-size:.76rem; letter-spacing:.1em; }
+  .fd-day--open{ flex:2.2 1 0; }
+  .fd-caption{ font-size:.9rem; }
+}
+
+/* ============================================================
+   HERO (home) and PAGE HEAD (interior)
+   ============================================================ */
+.hero{ background:var(--cobalt); color:#fff; padding-block:clamp(3rem,7vw,5.5rem) clamp(2.5rem,5vw,4rem); }
+.hero h1{ font-size:clamp(2.4rem, 6vw, 4.1rem); max-width:19ch; margin-bottom:.35em; }
+.hero-lede{ font-size:clamp(1.16rem,2.1vw,1.4rem); color:#E8EDF6; max-width:50ch; margin-bottom:2.2rem; }
+.hero-mark{ margin-top:clamp(2.8rem,5.5vw,4rem); max-width:58rem; }
+.hero-actions{ display:flex; flex-wrap:wrap; gap:.8rem; }
+
+.pagehead{ background:var(--cobalt); color:#fff; padding-block:clamp(2.3rem,4.5vw,3.4rem); }
+.pagehead h1{ margin-bottom:.3em; }
+.pagehead p{ color:#E8EDF6; max-width:52ch; margin:0; }
+
+/* ============================================================
+   BUTTONS
+   ============================================================ */
+.btn{
+  display:inline-block; text-decoration:none; cursor:pointer;
+  font-family:var(--body); font-weight:600; font-size:1.05rem;
+  padding:.8rem 1.5rem; border-radius:3px; border:2px solid transparent;
+  transition:background .15s ease, color .15s ease, border-color .15s ease;
+}
+.btn-primary{ background:var(--saffron); color:var(--ink); border-color:var(--saffron); }
+.btn-primary:hover{ background:#F0B846; border-color:#F0B846; color:var(--ink); }
+.btn-ghost{ background:transparent; color:#fff; border-color:rgba(255,255,255,.5); }
+.btn-ghost:hover{ background:rgba(255,255,255,.12); color:#fff; border-color:#fff; }
+.btn-solid{ background:var(--cobalt); color:#fff; border-color:var(--cobalt); }
+.btn-solid:hover{ background:var(--cobalt-deep); border-color:var(--cobalt-deep); color:#fff; }
+
+/* ============================================================
+   SECTIONS
+   ============================================================ */
+.band{ padding-block:clamp(2.8rem,6vw,4.5rem); }
+.band-paper{ background:var(--paper); border-block:1px solid var(--rule); }
+.band-tight{ padding-block:clamp(2rem,4vw,3rem); }
+
+.lede{ font-size:1.22rem; line-height:1.6; }
+
+/* ---------- cards ---------- */
+.grid{ display:grid; gap:1.4rem; }
+@media (min-width: 46rem){
+  .grid-2{ grid-template-columns:repeat(2,1fr); }
+  .grid-3{ grid-template-columns:repeat(3,1fr); }
+}
+
+.card{
+  background:var(--paper); border:1px solid var(--rule);
+  border-top:4px solid var(--cobalt);
+  padding:1.5rem 1.4rem; border-radius:3px;
+}
+.card h3{ margin-bottom:.4rem; }
+.card p{ font-size:1.02rem; color:#3B3630; }
+.card-accent{ border-top-color:var(--saffron); }
+.card-oxide{ border-top-color:var(--oxide); }
+.card-link{ display:block; text-decoration:none; color:inherit; transition:transform .15s ease, box-shadow .15s ease; }
+.card-link:hover{ color:inherit; transform:translateY(-2px); box-shadow:0 10px 22px rgba(27,58,107,.1); }
+.card-link h3{ color:var(--cobalt); }
+.card-more{ font-family:var(--caps); letter-spacing:.1em; font-size:.86rem; color:var(--oxide); display:block; margin-top:.9rem; }
+
+/* ---------- the "next up" featured event ---------- */
+.next{
+  background:var(--paper); border:1px solid var(--rule);
+  border-left:6px solid var(--saffron); border-radius:3px;
+  padding:clamp(1.4rem,3vw,2.1rem);
+}
+.next-when{
+  font-family:var(--display); font-weight:600;
+  font-size:clamp(1.5rem,3.2vw,2rem); color:var(--cobalt);
+  line-height:1.1; margin:0 0 .35rem;
+}
+.next-what{ font-family:var(--caps); letter-spacing:.11em; font-size:.9rem; color:var(--oxide); margin:0 0 .9rem; }
+
+/* ---------- schedule tables ---------- */
+.sched{ width:100%; border-collapse:collapse; margin:0 0 1.4rem; font-size:1.02rem; }
+.sched caption{
+  text-align:left; font-family:var(--caps); letter-spacing:.11em;
+  font-size:.88rem; color:var(--stone); padding-bottom:.6rem;
+}
+.sched th, .sched td{ text-align:left; padding:.62rem .8rem; border-bottom:1px solid var(--rule); }
+.sched th{ font-family:var(--caps); letter-spacing:.08em; font-weight:500; color:var(--stone); font-size:.88rem; }
+.sched tbody tr:hover{ background:#FBF7EC; }
+.sched td:first-child{ font-weight:600; white-space:nowrap; }
+.sched .past td{ color:#9A948B; font-weight:400; }
+.sched .past td:first-child{ font-weight:400; }
+.sched .next-up td{ background:#FDF3DC; }
+.sched .next-up td:first-child::after{
+  content:"next"; font-family:var(--caps); letter-spacing:.1em; font-size:.72rem;
+  color:var(--oxide); margin-left:.6rem; vertical-align:.08em;
+}
+
+/* ---------- definition-style lists (people, terms) ---------- */
+.roster{ list-style:none; margin:0; padding:0; display:grid; gap:1rem; }
+@media (min-width: 46rem){ .roster{ grid-template-columns:repeat(2,1fr); } }
+.roster li{
+  background:var(--paper); border:1px solid var(--rule);
+  border-left:3px solid var(--cobalt); border-radius:3px; padding:1rem 1.1rem;
+}
+.roster .role{ font-family:var(--caps); letter-spacing:.1em; font-size:.82rem; color:var(--oxide); display:block; }
+.roster .who{ font-family:var(--display); font-size:1.16rem; font-weight:600; display:block; margin:.1rem 0 .25rem; }
+.roster a{ font-size:.98rem; word-break:break-word; }
+
+.terms{ margin:0; }
+.terms dt{ font-family:var(--display); font-weight:600; font-size:1.14rem; color:var(--cobalt); margin-top:1.4rem; }
+.terms dt:first-child{ margin-top:0; }
+.terms dt .say{ font-family:var(--caps); font-size:.8rem; letter-spacing:.08em; color:var(--stone); font-weight:400; margin-left:.5rem; }
+.terms dd{ margin:.25rem 0 0; }
+
+/* ---------- the three days, as a typed sequence ---------- */
+.days{ list-style:none; margin:0; padding:0; display:grid; gap:0; }
+.days li{
+  display:grid; grid-template-columns:auto 1fr; gap:1.2rem;
+  padding:1.5rem 0; border-top:1px solid var(--rule);
+}
+.days li:last-child{ border-bottom:1px solid var(--rule); }
+.days .day-tag{
+  font-family:var(--caps); letter-spacing:.1em; font-size:.84rem;
+  color:var(--oxide); padding-top:.3rem; white-space:nowrap;
+}
+.days h3{ margin-bottom:.25rem; }
+.days p{ margin-bottom:0; }
+@media (max-width: 38rem){
+  .days li{ grid-template-columns:1fr; gap:.4rem; }
+}
+
+/* ---------- Q&A ---------- */
+.qa{ border-top:1px solid var(--rule); }
+.qa details{ border-bottom:1px solid var(--rule); }
+.qa summary{
+  cursor:pointer; padding:1.1rem 2.2rem 1.1rem 0; position:relative;
+  font-family:var(--display); font-weight:600; font-size:1.16rem; color:var(--cobalt);
+  list-style:none;
+}
+.qa summary::-webkit-details-marker{ display:none; }
+.qa summary::after{
+  content:"+"; position:absolute; right:.35rem; top:50%; transform:translateY(-50%);
+  font-family:var(--body); font-weight:400; font-size:1.5rem; color:var(--saffron); line-height:1;
+}
+.qa details[open] summary::after{ content:"\2013"; }
+.qa summary:hover{ color:var(--oxide); }
+.qa .answer{ padding:0 0 1.3rem; max-width:var(--measure); }
+
+/* ---------- callout ---------- */
+.note{
+  background:#FBF6E8; border:1px solid var(--saffron-soft);
+  border-left:4px solid var(--saffron); border-radius:3px;
+  padding:1.1rem 1.3rem; font-size:1.02rem;
+}
+.note p{ margin-bottom:.6rem; }
+
+/* ---------- address / contact block ---------- */
+.addr{ font-style:normal; }
+.addr .line{ display:block; }
+
+/* ---------- pull quote ---------- */
+.pull{
+  margin:0; padding:0; border-left:4px solid var(--saffron); padding-left:1.4rem;
+  max-width:38rem;
+}
+.pull p{
+  font-family:var(--display); font-size:clamp(1.25rem,2.6vw,1.6rem);
+  line-height:1.35; font-style:italic; margin-bottom:.6rem;
+}
+.pull footer{ font-family:var(--caps); letter-spacing:.1em; font-size:.86rem; color:var(--stone); }
+
+/* ---------- photo slots (drop your own pictures in) ---------- */
+.photo{
+  background:
+    repeating-linear-gradient(135deg, #EAE4D6 0 12px, #E3DCCB 12px 24px);
+  border:1px dashed #C6BCA6; border-radius:3px;
+  display:grid; place-items:center; text-align:center;
+  min-height:14rem; padding:1.5rem; color:#8A8271;
+  font-family:var(--caps); letter-spacing:.1em; font-size:.86rem;
+}
+.photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+
+/* ============================================================
+   FOOTER — topped with an azulejo dado, the way a Spanish
+   church wall is tiled to shoulder height and plain above.
+   ============================================================ */
+.dado{
+  height:26px;
+  background-color:var(--cobalt-deep);
+  background-image:url("data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='52' height='26' viewBox='0 0 52 26'%3E%3Cg fill='none' stroke='%23E3A428' stroke-width='1.15' opacity='.85'%3E%3Cpath d='M26 2.5 L38 13 L26 23.5 L14 13 Z'/%3E%3Cpath d='M0 2.5 L12 13 L0 23.5'/%3E%3Cpath d='M52 2.5 L40 13 L52 23.5'/%3E%3Ccircle cx='26' cy='13' r='3.1'/%3E%3C/g%3E%3C/svg%3E");
+  background-repeat:repeat-x;
+  background-position:center;
+}
+
+.footer{ background:var(--cobalt-deep); color:#D6DEEC; padding-block:2.8rem 2rem; font-size:1rem; }
+.footer a{ color:#fff; }
+.footer a:hover{ color:var(--saffron); }
+.footer h2{ font-size:1.05rem; font-family:var(--caps); font-weight:500; letter-spacing:.13em; color:var(--saffron); margin-bottom:.9rem; }
+.footer-grid{ display:grid; gap:2rem; }
+@media (min-width: 46rem){ .footer-grid{ grid-template-columns:1.35fr 1fr 1fr; gap:2.5rem; } }
+.footer ul{ list-style:none; margin:0; padding:0; }
+.footer li{ margin-bottom:.55rem; }
+.footer-bottom{
+  margin-top:2.5rem; padding-top:1.4rem; border-top:1px solid rgba(255,255,255,.14);
+  display:flex; flex-wrap:wrap; gap:.6rem 1.5rem; align-items:baseline;
+  font-size:.92rem; color:#9FADC6;
+}
+.footer-sign{ font-family:var(--caps); letter-spacing:.14em; color:var(--saffron); }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="masthead">
+  <div class="wrap masthead-inner">
+    <a class="brand" href="index.html">
+      <svg class="brand-mark" width="52" height="18" viewBox="0 0 52 18" aria-hidden="true" focusable="false">
+  <g fill="none" stroke="#F4DBA4" stroke-width="2">
+    <path d="M3 9 H10 M17 9 H24 M31 9 H35"/>
+  </g>
+  <g fill="#F4DBA4"><circle cx="3" cy="9" r="2.6"/><circle cx="17" cy="9" r="2.6"/><circle cx="31" cy="9" r="2.6"/></g>
+  <path d="M35 9 H44" stroke="#E3A428" stroke-width="3.2" fill="none"/>
+  <path d="M43 4.2 L50 9 L43 13.8 Z" fill="#E3A428"/>
+</svg>
+      <span class="brand-text">
+        <span class="brand-name">Youngstown Cursillo</span>
+        <span class="brand-sub">Diocese of Youngstown</span>
+      </span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="nav">Menu</button>
+    <nav class="nav" id="nav" aria-label="Main">
+      <a href="what-is-cursillo.html">What Is Cursillo?</a><a href="calendar.html" aria-current="page">Calendar</a><a href="ultreya.html">Ultreya</a><a href="school-of-leaders.html">School of Leaders</a><a href="about.html">About</a><a href="support.html">Support</a><a class="nav-cta" href="apply.html">Apply &rarr;</a>
+    </nav>
+  </div>
+</header>
+<main id="main"><section class="pagehead">
+  <div class="wrap">
+    <p class="eyebrow eyebrow-light">what&rsquo;s coming</p>
+    <h1>Calendar of events</h1>
+    <p>Weekends, gatherings, and the annual picnic. Everything the Youngstown center has on the books.</p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    <p class="eyebrow">the weekends</p>
+    <h2>Cursillo weekends</h2>
+    <div class="grid grid-2" style="margin-top:1.6rem">
+
+      <!-- EDIT ME: men's weekend -->
+      <div class="next">
+        <p class="next-what">men&rsquo;s weekend</p>
+        <p class="next-when">October 22&ndash;25, 2026</p>
+        <p>Thursday evening through Sunday.</p>
+        <p><strong>Our Lady of Mount Carmel Church Hall, 343 Via Mount Carmel, Youngstown, OH 44505</strong></p>
+        <p style="margin-top:.9rem"><a href="apply.html">Print an application &rarr;</a></p>
+      </div>
+
+      <!-- EDIT ME: women's weekend -->
+      <div class="next">
+        <p class="next-what">women&rsquo;s weekend</p>
+        <p class="next-when">April 22&ndash;25, 2027</p>
+        <p>Thursday evening through Sunday.</p>
+        <p><strong>Our Lady of Mount Carmel Church Hall, 343 Via Mount Carmel, Youngstown, OH 44505</strong></p>
+        <p style="margin-top:.9rem"><a href="apply.html">Print an application &rarr;</a></p>
+      </div>
+    </div>
+
+    <div class="note" style="margin-top:1.8rem; max-width:46rem">
+      <p><strong>To apply, or to ask anything at all:</strong> call Raymond Newman at <a href="tel:+1‪3302278079‬">‪330-227-8079‬</a>, write to <a href="mailto:Youngstown4thDay@gmail.com">Youngstown4thDay@gmail.com</a>, or mail Youngstown Cursillo, P.O. Box 3196, Youngstown, OH 44513.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band band-paper">
+  <div class="wrap">
+    <div class="grid grid-2" style="gap:clamp(1.8rem,5vw,3.5rem); align-items:start">
+      <div>
+        <p class="eyebrow">every august 15th &middot; feast of the assumption</p>
+        <h2>The diocesan Cursillo picnic</h2>
+        <p>The Cursillo community of the Diocese of Youngstown holds its picnic every year on the Feast of the Assumption, and it is open to every Cursillo family &mdash; children, grandchildren, and the friend you have been meaning to bring around.</p>
+        <p><strong>4&nbsp;p.m. Mass at St.&nbsp;Charles Church</strong> in Boardman, near the corner of Market Street and Route&nbsp;224 (Boardman-Canfield Road).</p>
+        <p><strong>Supper afterward at Boardman Park</strong>, 375 Boardman Poland Road, Boardman, OH 44512. Look for us inside the Chester Long pavilion.</p>
+        <p>Bring your own food, plates, and silverware. The Cursillo Center supplies the cold drinks and the corn on the cob. Come for the fellowship and stay for the corn.</p>
+      </div>
+      <div class="photo">
+        <span>photo slot &mdash; the picnic pavilion<br>drop a picture in here</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band">
+  <div class="wrap">
+    <div class="grid grid-2" style="gap:clamp(1.8rem,5vw,3.5rem); align-items:start">
+      <div>
+        <p class="eyebrow">monthly</p>
+        <h2>Ultreya</h2>
+        <p><strong>Downtown Youngstown</strong> &mdash; second Thursday of the month, 7&nbsp;p.m., at Our Lady of Mount Carmel Basilica.</p>
+        <p><strong>Columbiana County</strong> &mdash; fourth Tuesday of the month, following the 6&nbsp;p.m. Mass at St.&nbsp;Jude Church.</p>
+        <p><a href="ultreya.html">Addresses, full date lists, and how to host &rarr;</a></p>
+      </div>
+      <div>
+        <p class="eyebrow">every other month</p>
+        <h2>School of Leaders</h2>
+        <p>Third Wednesday, 7&nbsp;p.m., in the Rectory of St.&nbsp;Columba downtown. Every cursillista is welcome, not just the ones who think of themselves as leaders.</p>
+        <p><a href="school-of-leaders.html">Dates and what happens there &rarr;</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div class="dado" aria-hidden="true"></div>
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-grid">
+      <div>
+        <h2>Get in touch</h2>
+        <address class="addr">
+          <span class="line">Youngstown Cursillo</span>
+          <span class="line">P.O. Box 3196</span>
+          <span class="line">Youngstown, OH 44513-3196</span>
+          <span class="line" style="margin-top:.7rem"><a href="mailto:Youngstown4thDay@gmail.com">Youngstown4thDay@gmail.com</a></span>
+          <span class="line">Raymond Newman &middot; <a href="tel:+1‪3302278079‬">‪330-227-8079‬</a></span>
+        </address>
+      </div>
+      <div>
+        <h2>Come and see</h2>
+        <ul>
+          <li><a href="what-is-cursillo.html">What is a Cursillo?</a></li>
+          <li><a href="calendar.html">Calendar of events</a></li>
+          <li><a href="apply.html">Apply for a weekend</a></li>
+          <li><a href="ultreya.html">Ultreya &amp; group reunion</a></li>
+        </ul>
+      </div>
+      <div>
+        <h2>The movement</h2>
+        <ul>
+          <li><a href="about.html">About us</a></li>
+          <li><a href="secretariat.html">Secretariat</a></li>
+          <li><a href="school-of-leaders.html">School of Leaders</a></li>
+          <li><a href="support.html">Support the center</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="footer-sign">De Colores</span>
+      <span>Youngstown Cursillo &middot; a lay movement of the Catholic Church, Diocese of Youngstown</span>
+    </div>
+  </div>
+</footer>
+<script>
+(function(){
+  var b=document.getElementById('navToggle'), n=document.getElementById('nav');
+  if(!b||!n) return;
+  b.addEventListener('click', function(){
+    var open = n.classList.toggle('is-open');
+    b.setAttribute('aria-expanded', open ? 'true' : 'false');
+    b.textContent = open ? 'Close' : 'Menu';
+  });
+})();
+</script>
+</body>
+</html>
